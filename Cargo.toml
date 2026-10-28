@@ -1,0 +1,46 @@
+[package]
+name = "templatenextjs_rustserver"
+version = "0.1.0"
+edition = "2024"
+authors = ["Hylmi <it@autosmartparking.com>"]
+description = "Reusable Next.js + Rust Axum single-binary project template."
+license = "MIT"
+
+[dependencies]
+# Async runtime. "full" enables all features so the template works out of the box.
+tokio = { version = "1.53.0", features = ["full"] }
+
+# Web framework built on top of Tower.
+axum = "0.8.9"
+
+# Tower middleware and service utilities.
+tower = "0.5.2"
+tower-http = { version = "0.6.2", features = ["trace", "timeout", "cors"] }
+
+# Serialization / deserialization.
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Observability.
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt"] }
+
+# Load `.env` files in development.
+dotenvy = "0.15"
+
+# Error handling helpers.
+anyhow = "1.0"
+thiserror = "2.0"
+
+# Static webui embedding.
+rust-embed = "8.12"
+mime_guess = "2.0"
+
+# Common domain types.
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.16", features = ["v4", "serde"] }
+
+[dev-dependencies]
+serde_json = "1.0"
+# ServiceExt::oneshot is useful for integration tests with Axum.
+tower = { version = "0.5.2", features = ["util"] }

@@ -1,0 +1,11 @@
+/target
+.env
+*.log
+.DS_Store
+implements/
+roadmaps/
+.antigravitycli/
+.claude/
+webui/node_modules/
+webui/.next/
+webui/out/
