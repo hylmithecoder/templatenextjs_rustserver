@@ -16,7 +16,7 @@ RUSTUP_TOOLCHAIN  ?= stable
 export RUSTUP_TOOLCHAIN
 
 .DEFAULT_GOAL := build
-.PHONY: build release webui-build run strip clean check fmt test help
+.PHONY: build release webui-build run strip clean check fmt test rename test-rename help
 
 ## build: compile webui and optimized static release binary
 build: release
@@ -67,6 +67,14 @@ fmt:
 ## test: run the Rust test suite
 test: webui-build
 	@$(call RUN_CARGO,test)
+
+## rename: rename package/crate/binary to a new project (make rename NAME=my-project [DIR=1] [DRY_RUN=1])
+rename:
+	@bash scripts/rename.sh "$(if $(NAME),$(NAME),$(PROJECT))" $(if $(filter 1,$(DIR) $(RENAME_DIR)),--dir,) $(if $(filter 1,$(DRY_RUN)),--dry-run,) $(if $(filter 1,$(SKIP_CARGO)),--skip-cargo,)
+
+## test-rename: sandbox-test the rename script (make rename)
+test-rename:
+	@bash tests/rename_test.sh
 
 ## clean: remove cargo build artifacts
 clean:

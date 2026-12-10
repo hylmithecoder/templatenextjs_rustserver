@@ -35,6 +35,25 @@ Output: `/tmp/templatenextjs_rustserver/x86_64-unknown-linux-musl/release/templa
 
 ---
 
+## Starting a New Project (`make rename`)
+
+Rename the template to your project — package, Rust crate, and binary names are rewritten automatically (the current name is read from `Cargo.toml`, so it can be re-run):
+
+```bash
+make rename NAME=my-project
+# Cargo package & binary: my-project | Rust crate ([lib].name + `use my_project::…`): my_project
+# Also updates: src/config.rs DEFAULT_APP_NAME, Makefile BIN_NAME + CARGO_TARGET_DIR,
+# .env.example APP_NAME, webui/package.json ("my-project-webui"), and this README.
+
+make rename NAME=my-project DRY_RUN=1   # preview only, changes nothing
+make rename NAME=my-project DIR=1       # also rename the containing folder
+make test-rename                        # sandbox-test the rename script
+```
+
+Underscore names work too (`NAME=my_project` → package `my_project`, crate `my_project`). Names starting with a digit, containing spaces, or colliding with a Rust keyword (`type`, `crate`, …) are rejected.
+
+---
+
 ## Configuration (`.env`)
 
 Configuration is centralized in `src/config.rs` and loaded from `.env` at startup:
